@@ -1,0 +1,13 @@
+Django==5.2.10
+python-dotenv==1.0.1
+djangorestframework==3.15.2
+PyJWT==2.9.0
+stripe==11.6.0
+django-ratelimit==4.1.0
+
+django-otp==1.5.4
+django-two-factor-auth==1.17.0
+qrcode==7.4.2
+
+# Optional: phone MFA support can require additional deps; two-factor supports phonenumber plugin.
+phonenumbers==8.13.50

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Create account</h1>
+<div class="row">
+  <div class="col-12 col-md-6">
+    <form method="post" class="card shadow-sm">
+      {% csrf_token %}
+      <div class="card-body">
+        {{ form.non_field_errors }}
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          {{ form.username }}
+          {{ form.username.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          {{ form.password1 }}
+          {{ form.password1.errors }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Confirm password</label>
+          {{ form.password2 }}
+          {{ form.password2.errors }}
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Sign up</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  // Add bootstrap classes to inputs
+  document.querySelectorAll('input').forEach(i=>i.classList.add('form-control'));
+</script>
+{% endblock %}

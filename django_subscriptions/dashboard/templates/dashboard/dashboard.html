@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Business Dashboard</h1>
+<div class="row g-3">
+  <div class="col-6 col-md-4">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Total subscribers</div>
+      <div class="h4 mb-0">{{ metrics.total_subscribers }}</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-md-4">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Active subscriptions</div>
+      <div class="h4 mb-0">{{ metrics.active_subscriptions }}</div>
+    </div></div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Conversion rate</div>
+      <div class="h4 mb-0">{{ metrics.conversion_rate }}%</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3 mt-1">
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h6">Revenue per month</h2>
+      <canvas id="revenueChart" height="140"></canvas>
+    </div></div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h6">Top products (active)</h2>
+      <canvas id="topProductsChart" height="140"></canvas>
+    </div></div>
+  </div>
+  <div class="col-12">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h6">Usage activity</h2>
+      <canvas id="usageChart" height="120"></canvas>
+      <p class="text-muted small mt-2 mb-0">Aggregated metrics only — no sensitive user data displayed.</p>
+    </div></div>
+  </div>
+</div>
+
+
+<!-- eslint-disable -->
+<script>
+  const revenueLabels = JSON.parse(
+    document.getElementById("revenue-labels").textContent
+  );
+  const revenueValues = JSON.parse(
+    document.getElementById("revenue-values").textContent
+  );
+
+  const topLabels = JSON.parse(
+    document.getElementById("top-labels").textContent
+  );
+  const topValues = JSON.parse(
+    document.getElementById("top-values").textContent
+  );
+
+  const usageLabels = JSON.parse(
+    document.getElementById("usage-labels").textContent
+  );
+  const usageValues = JSON.parse(
+    document.getElementById("usage-values").textContent
+  );
+
+  new Chart(document.getElementById("revenueChart"), {
+    type: "line",
+    data: {
+      labels: revenueLabels,
+      datasets: [{ label: "Revenue", data: revenueValues }]
+    }
+  });
+
+  new Chart(document.getElementById("topProductsChart"), {
+    type: "bar",
+    data: {
+      labels: topLabels,
+      datasets: [{ label: "Active subs", data: topValues }]
+    }
+  });
+
+  new Chart(document.getElementById("usageChart"), {
+    type: "bar",
+    data: {
+      labels: usageLabels,
+      datasets: [{ label: "Events", data: usageValues }]
+    }
+  });
+</script>
+
+{% endblock %}

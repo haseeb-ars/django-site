@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}My Subscriptions{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">My Subscriptions</h1>
+{% if request.GET.status %}
+  <div class="alert alert-info">Checkout status: {{ request.GET.status }}</div>
+{% endif %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Product</th><th>Status</th><th>Started</th><th>Ends</th></tr></thead>
+        <tbody>
+        {% for s in subscriptions %}
+          <tr>
+            <td>{{ s.product.name }}</td>
+            <td><span class="badge text-bg-{% if s.status == 'active' %}success{% elif s.status == 'pending' %}warning{% else %}secondary{% endif %}">{{ s.get_status_display }}</span></td>
+            <td>{{ s.start_date|default:'-' }}</td>
+            <td>{{ s.end_date|default:'-' }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-muted">No subscriptions yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
